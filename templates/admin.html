@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus | Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🛡️ Admin Dashboard</h1>
+    <p>Campus Maintenance Management</p>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/admin">Admin Dashboard</a>
+    </nav>
+</header>
+
+<main>
+    <section class="welcome">
+        <h2>Complaint Management</h2>
+        <p>Total complaints: {{ complaints|length }}</p>
+    </section>
+
+    <section>
+        <h2>All Maintenance Complaints</h2>
+
+        {% for complaint in complaints %}
+        <div class="announcement">
+            <h3>{{ complaint.issue }}</h3>
+            <p>Student: {{ complaint.name }}</p>
+            <p>Block: {{ complaint.block }}</p>
+            <small>{{ complaint.date }}</small>
+            <p class="status">{{ complaint.status }}</p>
+        </div>
+        {% else %}
+        <p>No complaints available.</p>
+        {% endfor %}
+    </section>
+
+    <a class="back-link" href="/">← Back to Home</a>
+</main>
+
+<footer>
+    <p>Smart Campus | Admin Panel</p>
+</footer>
+
+</body>
+</html>

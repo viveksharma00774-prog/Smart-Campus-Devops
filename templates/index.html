@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🎓 Smart Campus</h1>
+    <p>Your campus, connected.</p>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/admin">Admin Dashboard</a>
+    </nav>
+</header>
+
+<main>
+    <section class="welcome">
+        <h2>Welcome to Your Smart Campus</h2>
+        <p>Stay updated and report campus maintenance issues easily.</p>
+        <span class="status">● System Online</span>
+    </section>
+
+    <section>
+        <h2>📢 Campus Announcements</h2>
+        {% for item in announcements %}
+        <div class="announcement">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.message }}</p>
+            <small>{{ item.date }}</small>
+        </div>
+        {% endfor %}
+    </section>
+
+    <section class="form-section">
+        <h2>🛠️ Report a Maintenance Issue</h2>
+        <form action="/submit" method="POST">
+            <input type="text" name="name" placeholder="Your name" required>
+            <input type="text" name="block" placeholder="Campus block" required>
+            <textarea name="issue" placeholder="Describe your issue" required></textarea>
+            <button type="submit">Submit Complaint</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>📋 Recent Complaints</h2>
+        {% for complaint in complaints %}
+        <div class="announcement">
+            <h3>{{ complaint.issue }}</h3>
+            <p>Submitted by: {{ complaint.name }} | Block: {{ complaint.block }}</p>
+            <small>{{ complaint.date }} | Status: {{ complaint.status }}</small>
+        </div>
+        {% else %}
+        <p>No complaints submitted yet.</p>
+        {% endfor %}
+    </section>
+</main>
+
+<footer>
+    <p>Smart Campus | Automated DevOps Project</p>
+</footer>
+
+</body>
+</html>
